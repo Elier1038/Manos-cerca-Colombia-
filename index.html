@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#087d45">
+<title>Manos Cerca Colombia</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#183629}
+header{background:#087d45;color:white;padding:25px 18px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:9px 0 0}
+main{max-width:650px;margin:auto;padding:18px}
+.hero{background:white;border-radius:16px;padding:22px;margin-bottom:20px;text-align:center}
+.hero h2{color:#087d45}
+button{border:0;border-radius:10px;padding:13px 17px;background:#087d45;color:white;font-size:16px;font-weight:bold;cursor:pointer}
+.roles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+h2{font-size:21px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:white;padding:18px 10px;border-radius:13px;text-align:center;border:1px solid #e0e9e2}
+.service span{font-size:32px}
+.service h3{font-size:16px;margin:9px 0}
+form{background:white;padding:18px;border-radius:15px;margin-top:20px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd9cf;border-radius:9px;font-size:15px}
+label{font-weight:bold}
+#mensaje,#registroMensaje{margin-top:15px;color:#087d45;font-weight:bold}
+footer{text-align:center;padding:25px;color:#66776b}
+</style>
+</head>
+<body>
+<header>
+<h1>🤝 Manos Cerca Colombia</h1>
+<p>Conectamos personas con trabajadores de confianza</p>
+</header>
+<main>
+<section class="hero">
+<h2>¡Encuentra la ayuda que necesitas!</h2>
+<p>Servicios para tu hogar en toda Bogotá.</p>
+<div class="roles">
+<button onclick="document.getElementById('solicitud').scrollIntoView()">Necesito un servicio</button>
+<button onclick="document.getElementById('registro').scrollIntoView()">Soy trabajador</button>
+</div>
+</section>
+<h2>🛠️ Nuestros servicios</h2>
+<div class="grid">
+<div class="service"><span>🔧</span><h3>Plomería</h3></div>
+<div class="service"><span>⚡</span><h3>Electricidad</h3></div>
+<div class="service"><span>🧹</span><h3>Aseo y limpieza</h3></div>
+<div class="service"><span>🏗️</span><h3>Construcción</h3></div>
+<div class="service"><span>🎨</span><h3>Pintura</h3></div>
+<div class="service"><span>🔨</span><h3>Carpintería</h3></div>
+</div>
+<form id="solicitud">
+<h2>📋 Solicitar un servicio</h2>
+<label>Tu nombre</label>
+<input id="nombre" required placeholder="Escribe tu nombre">
+<label>¿Qué servicio necesitas?</label>
+<select id="servicio">
+<option>Plomería</option>
+<option>Electricidad</option>
+<option>Aseo y limpieza</option>
+<option>Construcción</option>
+<option>Pintura</option>
+<option>Carpintería</option>
+</select>
+<label>Localidad de Bogotá</label>
+<input id="localidad" required placeholder="Ejemplo: Kennedy">
+<label>Cuéntanos qué necesitas</label>
+<textarea id="detalle" rows="3" placeholder="Describe el trabajo"></textarea>
+<button type="submit">Enviar solicitud</button>
+<p id="mensaje"></p>
+</form>
+<form id="registro">
+<h2>👷 Registro de trabajadores</h2>
+<label>Nombre completo</label>
+<input required placeholder="Tu nombre">
+<label>Tu oficio</label>
+<select>
+<option>Plomero</option>
+<option>Electricista</option>
+<option>Personal de aseo</option>
+<option>Constructor</option>
+<option>Pintor</option>
+<option>Carpintero</option>
+</select>
+<label>Tu número de celular</label>
+<input required type="tel" placeholder="Número de contacto">
+<button type="submit">Registrarme</button>
+<p id="registroMensaje"></p>
+</form>
+</main>
+<footer>
+Manos Cerca Colombia © 2026<br>
+Hecho para conectar a Bogotá.
+</footer>
+<script>
+document.getElementById('solicitud').addEventListener('submit',function(e){
+e.preventDefault();
+document.getElementById('mensaje').textContent="¡Gracias! Tu solicitud quedó registrada en esta demostración.";
+});
+document.getElementById('registro').addEventListener('submit',function(e){
+e.preventDefault();
+document.getElementById('registroMensaje').textContent="¡Gracias por tu interés! El registro es una demostración.";
+});
+</script>
+</body>
+</html>
