@@ -108,6 +108,54 @@ document.getElementById('registroMensaje').textContent="¡Gracias por tu interé
 });
 </script>
 </body
+<section style="padding:20px;margin:20px;background:#eaf5ee;border-radius:12px;">
+  <h2 style="color:#168343;">TRABAJADORES APROBADOS</h2>
+  <p>Encuentra personas que ofrecen servicios en Bogotá.</p>
+
+  <input id="buscarOficio"
+    placeholder="Buscar: plomero, electricista..."
+    oninput="filtrarTrabajadores()"
+    style="width:100%;padding:12px;">
+
+  <div id="listaTrabajadores"></div>
+</section>
+
+<script>
+const trabajadores = [];
+
+function mostrarTrabajadores(lista) {
+  const contenedor = document.getElementById("listaTrabajadores");
+  contenedor.innerHTML = "";
+
+  if (lista.length === 0) {
+    contenedor.innerHTML = "<p>Próximamente publicaremos trabajadores aprobados.</p>";
+    return;
+  }
+
+  lista.forEach(t => {
+    contenedor.innerHTML += `
+      <div style="background:white;padding:12px;margin:10px 0;border-radius:10px;">
+        <h3>${t.nombre}</h3>
+        <p><b>Oficio:</b> ${t.oficio}</p>
+        <p><b>Localidad:</b> ${t.localidad}</p>
+        <a href="https://wa.me/${t.telefono}" target="_blank">
+          Contactar por WhatsApp
+        </a>
+      </div>`;
+  });
+}
+
+function filtrarTrabajadores() {
+  const busqueda = document.getElementById("buscarOficio").value.toLowerCase();
+  const filtrados = trabajadores.filter(t =>
+    (t.oficio + " " + t.localidad).toLowerCase().includes(busqueda)
+  );
+  mostrarTrabajadores(filtrados);
+}
+
+mostrarTrabajadores(trabajadores);
+</script>
+
 <section style="padding:20px; margin:20px; background:#f1f8f4; border-radius:12px;">
   <h2>Regístrate como trabajador</h2>
   <p>¡Ofrece tus servicios gratis en Bogotá!</p>
@@ -136,7 +184,7 @@ function enviarRegistro(event) {
   window.open('https://wa.me/573118807129?text=' + mensaje, '_blank');
 }
 </script>
->
+></body>
 </html>
 
 
