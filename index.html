@@ -107,7 +107,36 @@ e.preventDefault();
 document.getElementById('registroMensaje').textContent="¡Gracias por tu interés! El registro es una demostración.";
 });
 </script>
-</body>
+</body
+<section style="padding:20px; margin:20px; background:#f1f8f4; border-radius:12px;">
+  <h2>Regístrate como trabajador</h2>
+  <p>¡Ofrece tus servicios gratis en Bogotá!</p>
+
+  <form onsubmit="enviarRegistro(event)">
+    <input id="nombre" placeholder="Nombre completo" required style="width:100%;padding:12px;margin:6px 0;">
+    <input id="telefono" placeholder="WhatsApp" required style="width:100%;padding:12px;margin:6px 0;">
+    <input id="oficio" placeholder="¿Qué servicio ofreces?" required style="width:100%;padding:12px;margin:6px 0;">
+    <input id="localidad" placeholder="Localidad de Bogotá" required style="width:100%;padding:12px;margin:6px 0;">
+    <textarea id="descripcion" placeholder="Describe tus servicios" style="width:100%;padding:12px;margin:6px 0;"></textarea>
+    <button type="submit" style="width:100%;padding:14px;background:#159447;color:white;border:0;border-radius:8px;">REGISTRARME GRATIS</button>
+  </form>
+</section>
+
+<script>
+function enviarRegistro(event) {
+  event.preventDefault();
+  const nombre = document.getElementById('nombre').value;
+  const telefono = document.getElementById('telefono').value;
+  const oficio = document.getElementById('oficio').value;
+  const localidad = document.getElementById('localidad').value;
+  const descripcion = document.getElementById('descripcion').value;
+
+  const mensaje = `Hola, quiero registrarme en Manos Cerca Colombia.%0ANombre: ${nombre}%0AWhatsApp: ${telefono}%0AOficio: ${oficio}%0ALocalidad: ${localidad}%0ADescripción: ${descripcion}`;
+
+  window.open('https://wa.me/573118807129?text=' + mensaje, '_blank');
+}
+</script>
+>
 </html>
 
 
