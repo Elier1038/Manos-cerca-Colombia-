@@ -183,7 +183,12 @@ function enviarRegistro(event) {
 
   window.open('https://wa.me/573118807129?text=' + mensaje, '_blank');
 }
-</scrifunction solicitar(servicio) {
+</scrifunction solicitar(servicio) {document.getElementById("detalle").value =
+  "Necesito el servicio de " + servicio;}
+
+document.getElementById("detalle").scrollIntoView({
+  behavior: "smooth"
+});
   document.getElementById("detalle").value =
     "Necesito el servicio de " + servicio;
   document.getElementById("detalle").scrollIntoView({
