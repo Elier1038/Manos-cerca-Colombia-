@@ -1,4 +1,4 @@
-Y
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -8,245 +8,163 @@ Y
 <title>Manos Cerca Colombia</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f7f4;color:#183629}
-header{background:#087d45;color:white;padding:25px 18px;text-align:center}
-header h1{margin:0;font-size:27px}
-header p{margin:9px 0 0}
-main{max-width:650px;margin:auto;padding:18px}
-.hero{background:white;border-radius:16px;padding:22px;margin-bottom:20px;text-align:center}
-.hero h2{color:#087d45}
-button{border:0;border-radius:10px;padding:13px 17px;background:#087d45;color:white;font-size:16px;font-weight:bold;cursor:pointer}
-.roles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-h2{font-size:21px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.service{background:white;padding:18px 10px;border-radius:13px;text-align:center;border:1px solid #e0e9e2}
-.service span{font-size:32px}
-.service h3{font-size:16px;margin:9px 0}
-form{background:white;padding:18px;border-radius:15px;margin-top:20px}
-input,select,textarea{width:100%;padding:13px;margin:8px 0 14px;border:1px solid #ccd9cf;border-radius:9px;font-size:15px}
-label{font-weight:bold}
-#mensaje,#registroMensaje{margin-top:15px;color:#087d45;font-weight:bold}
-footer{text-align:center;padding:25px;color:#66776b}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f7f3;color:#183326}
+header{background:#087d45;color:white;text-align:center;padding:24px 12px}
+header h1{margin:0 0 8px}
+main{max-width:650px;margin:auto;padding:16px}
+section{background:white;padding:18px;margin:15px 0;border-radius:14px;box-shadow:0 2px 9px #0001}
+h2{color:#087d45;margin-top:0}
+input,textarea,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;font-size:16px}
+input,textarea{border:1px solid #bbb}
+button{border:0;background:#087d45;color:white;font-weight:bold}
+.worker{border-bottom:1px solid #ddd;padding:12px 0}
+.small{color:#666;font-size:14px}
+#estado{padding:10px;font-size:14px}
+a{color:#087d45}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🤝 Manos Cerca Colombia</h1>
-<p>Conectamos personas con trabajadores de confianza</p>
+<p>Encuentra trabajadores y servicios cerca de ti</p>
 </header>
+
 <main>
-<section class="hero">
-<h2>¡Encuentra la ayuda que necesitas!</h2>
-<p>Servicios para tu hogar en toda Bogotá.</p>
-<div class="roles">
-<button onclick="document.getElementById('solicitud').scrollIntoView()">Necesito un servicio</button>
-<button onclick="document.getElementById('registro').scrollIntoView()">Soy trabajador</button>
-</div>
+
+<section>
+<h2>🔎 Buscar servicios</h2>
+<input id="buscador" placeholder="Ejemplo: plomero, electricista..."
+oninput="filtrar()">
+<div id="lista">Cargando trabajadores...</div>
 </section>
-<h2>🛠️ Nuestros servicios</h2>
-<div class="grid">
-<div class="service"><span>🔧</span><h3>Plomería</h3></div>
-<div class="service"><span>⚡</span><h3>Electricidad</h3></div>
-<div class="service"><span>🧹</span><h3>Aseo y limpieza</h3></div>
-<div class="service"><span>🏗️</span><h3>Construcción</h3></div>
-<div class="service"><span>🎨</span><h3>Pintura</h3></div>
-<div class="service"><span>🔨</span><h3>Carpintería</h3></div>
-</div>
-<form id="solicitud">
-<h2>📋 Solicitar un servicio</h2>
-<label>Tu nombre</label>
-<input id="nombre" required placeholder="Escribe tu nombre">
-<label>¿Qué servicio necesitas?</label>
-<select id="servicio">
-<option>Plomería</option>
-<option>Electricidad</option>
-<option>Aseo y limpieza</option>
-<option>Construcción</option>
-<option>Pintura</option>
-<option>Carpintería</option>
-</select>
-<label>Localidad de Bogotá</label>
-<input id="localidad" required placeholder="Ejemplo: Kennedy">
-<label>Cuéntanos qué necesitas</label>
-<textarea id="detalle" rows="3" placeholder="Describe el trabajo"></textarea>
-<button type="submit">Enviar solicitud</button>
-<p id="mensaje"></p>
+
+<section>
+<h2>👷 Registrar trabajador</h2>
+<p class="small">Ofrece tus servicios en Bogotá.</p>
+
+<form id="formTrabajador">
+<input id="nombre" placeholder="Nombre completo" required>
+<input id="telefono" placeholder="Teléfono o WhatsApp" required>
+<input id="servicio" placeholder="¿Qué servicio ofreces?" required>
+<input id="ciudad" placeholder="Ciudad o localidad" value="Bogotá" required>
+<textarea id="descripcion" placeholder="Describe tus servicios"></textarea>
+<button type="submit">Registrar trabajador</button>
 </form>
-<form id="registro">
-<h2>👷 Registro de trabajadores</h2>
-<label>Nombre completo</label>
-<input required placeholder="Tu nombre">
-<label>Tu oficio</label>
-<select>
-<option>Plomero</option>
-<option>Electricista</option>
-<option>Personal de aseo</option>
-<option>Constructor</option>
-<option>Pintor</option>
-<option>Carpintero</option>
-</select>
-<label>Tu número de celular</label>
-<input required type="tel" placeholder="Número de contacto">
-<button type="submit">Registrarme</button>
-<p id="registroMensaje"></p>
-</form>
-</main>
-<footer>
-Manos Cerca Colombia © 2026<br>
-Hecho para conectar a Bogotá.<a href="https://wa.me/573118807129" target="_blank">
-<button type="button">Contactarnos por WhatsApp</button>
+<div id="estado"></div>
+</section>
+
+<section>
+<h2>📲 Contáctanos</h2>
+<p>¿Necesitas ayuda? Escríbenos por WhatsApp.</p>
+<a href="https://wa.me/573118807129" target="_blank">
+<button type="button">Abrir WhatsApp</button>
 </a>
-</footer>
-<script>
-document.getElementById('solicitud').addEventListener('submit',function(e){
-e.preventDefault();
-document.getElementById('mensaje').textContent="¡Gracias! Tu solicitud quedó registrada en esta demostración.";
-});
-document.getElementById('registro').addEventListener('submit',function(e){
-e.preventDefault();
-document.getElementById('registroMensaje').textContent="¡Gracias por tu interés! El registro es una demostración.";
-});
-</script>
-</body
-<section style="padding:20px;margin:20px;background:#eaf5ee;border-radius:12px;">
-  <h2 style="color:#168343;">TRABAJADORES APROBADOS</h2>
-  <p>Encuentra personas que ofrecen servicios en Bogotá.</p>
-
-  <input id="buscarOficio"
-    placeholder="Buscar: plomero, electricista..."
-    oninput="filtrarTrabajadores()"
-    style="width:100%;padding:12px;">
-
-  <div id="listaTrabajadores"></div>
 </section>
 
-<script>
-const trabajadores = [];
+</main>
 
-function mostrarTrabajadores(lista) {
-  const contenedor = document.getElementById("listaTrabajadores");
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL =https://abatnuoaffhkeauqjack.supabase.co/rest/v1/ ";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_fqo-9XVyDhl7EJTHUn7GeA_ipqTxren";
+
+const supabase = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+let trabajadores = [];
+
+async function cargarTrabajadores(){
+  const {data,error} = await supabase
+    .from("Trabajadores")
+    .select("*");
+
+  if(error){
+    document.getElementById("lista").textContent =
+      "No se pudieron cargar los trabajadores. Revisa la conexión y los permisos de Supabase.";
+    console.error(error);
+    return;
+  }
+
+  trabajadores = data || [];
+  mostrarTrabajadores(trabajadores);
+}
+
+function mostrarTrabajadores(lista){
+  const contenedor = document.getElementById("lista");
   contenedor.innerHTML = "";
 
-  if (lista.length === 0) {
-    contenedor.innerHTML = "<p>Próximamente publicaremos trabajadores aprobados.</p>";
+  if(lista.length === 0){
+    contenedor.textContent = "Todavía no hay trabajadores registrados.";
     return;
   }
 
   lista.forEach(t => {
-    contenedor.innerHTML += `
-      <div style="background:white;padding:12px;margin:10px 0;border-radius:10px;">
-        <h3>${t.nombre}</h3>
-        <p><b>Oficio:</b> ${t.oficio}</p>
-        <p><b>Localidad:</b> ${t.localidad}</p>
-        <a href="https://wa.me/${t.telefono}" target="_blank">
-          Contactar por WhatsApp
-        </a>
-      </div>`;
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "worker";
+
+    const nombre = document.createElement("h3");
+    nombre.textContent = t.Nombre || "";
+
+    const servicio = document.createElement("p");
+    servicio.textContent = "Servicio: " + (t.Servicio || "");
+
+    const ciudad = document.createElement("p");
+    ciudad.textContent = "Ciudad: " + (t.Ciudad || "");
+
+    const descripcion = document.createElement("p");
+    descripcion.textContent = t.Descripción || "";
+
+    tarjeta.append(nombre,servicio,ciudad,descripcion);
+    contenedor.appendChild(tarjeta);
   });
 }
 
-function filtrarTrabajadores() {
-  const busqueda = document.getElementById("buscarOficio").value.toLowerCase();
-  const filtrados = trabajadores.filter(t =>
-    (t.oficio + " " + t.localidad).toLowerCase().includes(busqueda)
+function filtrar(){
+  const texto = document.getElementById("buscador").value.toLowerCase();
+
+  const resultado = trabajadores.filter(t =>
+    [t.Nombre,t.Servicio,t.Ciudad,t.Descripción]
+    .some(valor => String(valor || "").toLowerCase().includes(texto))
   );
-  mostrarTrabajadores(filtrados);
+
+  mostrarTrabajadores(resultado);
 }
 
-mostrarTrabajadores(trabajadores);
-</script>
+document.getElementById("formTrabajador")
+.addEventListener("submit", async function(e){
+  e.preventDefault();
 
-<section style="padding:20px; margin:20px; background:#f1f8f4; border-radius:12px;">
-  <h2>Regístrate como trabajador</h2>
-  <p>¡Ofrece tus servicios gratis en Bogotá!</p>
+  const estado = document.getElementById("estado");
+  estado.textContent = "Guardando registro...";
 
-  <form onsubmit="enviarRegistro(event)">
-    <input id="nombre" placeholder="Nombre completo" required style="width:100%;padding:12px;margin:6px 0;">
-    <input id="telefono" placeholder="WhatsApp" required style="width:100%;padding:12px;margin:6px 0;">
-    <input id="oficio" placeholder="¿Qué servicio ofreces?" required style="width:100%;padding:12px;margin:6px 0;">
-    <input id="localidad" placeholder="Localidad de Bogotá" required style="width:100%;padding:12px;margin:6px 0;">
-    <textarea id="descripcion" placeholder="Describe tus servicios" style="width:100%;padding:12px;margin:6px 0;"></textarea>
-    <button type="submit" style="width:100%;padding:14px;background:#159447;color:white;border:0;border-radius:8px;">REGISTRARME GRATIS</button>
-  </form>
-</section>
+  const trabajador = {
+    "Nombre": document.getElementById("nombre").value.trim(),
+    "Teléfono": document.getElementById("telefono").value.trim(),
+    "Servicio": document.getElementById("servicio").value.trim(),
+    "Ciudad": document.getElementById("ciudad").value.trim(),
+    "Descripción": document.getElementById("descripcion").value.trim()
+  };
 
-<script>
-function enviarRegistro(event) {
-  event.preventDefault();
-  const nombre = document.getElementById('nombre').value;
-  const telefono = document.getElementById('telefono').value;
-  const oficio = document.getElementById('oficio').value;
-  const localidad = document.getElementById('localidad').value;
-  const descripcion = document.getElementById('descripcion').value;
+  const {error} = await supabase
+    .from("Trabajadores")
+    .insert([trabajador]);
 
-  const mensaje = `Hola, quiero registrarme en Manos Cerca Colombia.%0ANombre: ${nombre}%0AWhatsApp: ${telefono}%0AOficio: ${oficio}%0ALocalidad: ${localidad}%0ADescripción: ${descripcion}`;
-
-  window.open('https://wa.me/573118807129?text=' + mensaje, '_blank');
-}
-</scrifunction solicitar(servicio) {document.getElementById("detalle").value =
-  "Necesito el servicio de " + servicio;document.getElementById("detalle").scrollIntoView({
-  behavior: "smooth"
-});}
-
-document.getElementById("detalle").scrollIntoView({
-  behavior: "smooth"
-});
-  document.getElementById("detalle").value =
-    "Necesito el servicio de " + servicio;
-  document.getElementById("detalle").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function enviarSolicitud() {
-  const nombre = document.getElementById("nombre").value.trim();
-  const telefono = document.getElementById("telefono").value.trim();
-  const detalle = document.getElementById("detalle").value.trim();
-
-  if (!nombre || !telefono || !detalle) {
-    alert("Por favor completa todos los campos.");
+  if(error){
+    estado.textContent = "No se pudo guardar. Revisa los permisos de Supabase.";
+    console.error(error);
     return;
   }
 
-  const mensaje =
-    "Hola, soy " + nombre +
-    ". Mi teléfono es " + telefono +
-    ". Solicito: " + detalle;
+  estado.textContent = "¡Trabajador registrado correctamente!";
+  this.reset();
+  document.getElementById("ciudad").value = "Bogotá";
+  cargarTrabajadores();
+});
 
-  const numeroWhatsApp = "573000000000";
-
-  window.open(
-    "https://wa.me/" + numeroWhatsApp +
-    "?text=" + encodeURIComponent(mensaje),
-    "_blank"
-  );
-}pt>
-
-</htm<div class="app">
-  <h1>Manos Cerca Colombia</h1>
-  <p>Encuentra ayuda cerca de ti en Bogotá</p>
-
-  <input id="buscador" type="search"
-    placeholder="¿Qué servicio necesitas?">
-
-  <h2>Servicios disponibles</h2>
-
-  <div class="servicios">
-    <button onclick="solicitar('Plomería')">Plomería</button>
-    <button onclick="solicitar('Electricidad')">Electricidad</button>
-    <button onclick="solicitar('Aseo')">Aseo</button>
-    <button onclick="solicitar('Pintura')">Pintura</button>
-    <button onclick="solicitar('Jardinería')">Jardinería</button>
-    <button onclick="solicitar('Carpintería')">Carpintería</button>
-  </div>
-
-  <h2>Solicitar un servicio</h2>
-
-  <input id="nombre" placeholder="Tu nombre">
-  <input id="telefono" placeholder="Tu teléfono">
-  <textarea id="detalle" placeholder="Describe el servicio que necesitas"></textarea>
-
-  <button onclick="enviarSolicitud()">Enviar solicitud</button>
-</div>l>
-
-
+cargarTrabajadores();
+</script>
+</body>
+</html>
